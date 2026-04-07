@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using CampusMapApp.Services;
+using Microsoft.Extensions.Logging;
 
 namespace CampusMapApp
 {
@@ -20,6 +21,7 @@ namespace CampusMapApp
     		builder.Services.AddBlazorWebViewDeveloperTools();
     		builder.Logging.AddDebug();
 #endif
+            builder.Services.AddSingleton<MarkerService>();
 
             return builder.Build();
         }
